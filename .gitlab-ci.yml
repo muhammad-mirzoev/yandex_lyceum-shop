@@ -1,0 +1,38 @@
+image: python:3.12
+
+stages:
+  - lint
+  - test
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+cache:
+  paths:
+    - .cache/pip
+
+flake8:
+  stage: lint
+  image: registry.gitlab.com/pipeline-components/flake8:latest
+  script:
+    - pip install -r requirements/dev.txt
+    - flake8 --verbose .
+
+black:
+  stage: lint
+  image: registry.gitlab.com/pipeline-components/black:latest
+  script:
+    - black --check .
+
+tests:
+  stage: test
+  image: python:3.12
+  script:
+    - python -V
+    - pip install --upgrade pip
+    - pip install -r requirements/test.txt
+    - cd lyceum
+    - python manage.py makemigrations --check
+    - python manage.py migrate
+    - python manage.py loaddata fixtures/data.json
+    - python manage.py test

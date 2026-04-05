@@ -1,0 +1,31 @@
+# Шаблон взят из проекта SHOM•AIR на GitHub
+# Основа игнора
+__pycache__/
+*.pyc
+*.pyo
+db.sqlite3
+*.db.sqlite3
+
+# Миграции Django
+*/migrations/*.py
+*/migrations/*.pyc
+
+# Виртуальные среды
+/venv
+venv/
+env/
+.env
+
+# IDE
+.idea
+.vscode/
+.idea/
+.pylintrc
+
+# Медиа файлы
+static/css/
+media/
+/media/*
+staticfiles/
+/staticfiles/*
+pip-selfcheck.json
