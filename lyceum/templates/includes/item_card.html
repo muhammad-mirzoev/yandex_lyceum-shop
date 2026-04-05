@@ -1,0 +1,18 @@
+<div class="card h-100">
+    <div class="card-body">
+        <h5 class="card-title">{{ item.name }}</h5>
+        <p class="card-text text-muted">{{ item.category.name }}</p>
+        <p class="card-text">{{ item.text|truncatewords:10 }}</p>
+        {% if item.tags.all %}
+        <p class="card-text">
+            {% for tag in item.tags.all %}
+            <span class="badge bg-secondary">{{ tag.name }}</span>
+            {% endfor %}
+        </p>
+        {% endif %}
+        <a href="{% url 'catalog:item_detail' item.pk %}"
+           class="btn btn-primary">
+            Подробнее
+        </a>
+    </div>
+</div>

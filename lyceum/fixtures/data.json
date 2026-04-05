@@ -1,0 +1,51 @@
+[
+{
+  "model": "catalog.category",
+  "pk": 1,
+  "fields": {
+    "name": "тег1",
+    "is_published": true,
+    "slug": "tag1",
+    "weight": 100
+  }
+},
+{
+  "model": "catalog.tag",
+  "pk": 1,
+  "fields": {
+    "name": "Тестовое название",
+    "is_published": true,
+    "slug": "tag1"
+  }
+},
+{
+  "model": "catalog.item",
+  "pk": 1,
+  "fields": {
+    "name": "Тестовое название",
+    "is_published": true,
+    "text": "превосходно",
+    "category": 1,
+    "is_on_main": false,
+    "tags": [
+      1
+    ]
+  }
+},
+{
+  "model": "catalog.itemmainimage",
+  "pk": 1,
+  "fields": {
+    "item": 1,
+    "image": "catalog/main_images/3-1.png"
+  }
+},
+{
+  "model": "catalog.itemimage",
+  "pk": 1,
+  "fields": {
+    "item": 1,
+    "image": "catalog/images/6.png"
+  }
+}
+]
