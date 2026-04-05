@@ -1,0 +1,11 @@
+[flake8]
+inline-quotes = double
+multiline-quotes = double
+docstring-quotes = double
+import-order-style = google
+application-import-names = lyceum
+exclude =
+    venv,
+    migrations,
+    __pycache__,
+    .git
