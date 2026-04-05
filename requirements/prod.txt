@@ -1,0 +1,5 @@
+Django==5.2a1
+django-cleanup==9.0.0
+Pillow==11.1.0
+python-dotenv==1.2.1
+sorl-thumbnail==13.0.0
